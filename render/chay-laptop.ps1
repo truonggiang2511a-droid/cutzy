@@ -1,5 +1,6 @@
 ﻿# CHAY MAY DUNG CUTZY TREN LAPTOP WINDOWS (khong can Docker). Bam dup CHAY-MAY-DUNG.cmd.
 # Lan dau: cai thu vien + Chrome cua HyperFrames, tao file .env (khoa bi mat + khoa Claude). Tu lan sau: chay luon.
+param([string]$Ten = "laptop-giang", [switch]$DungChung)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -24,13 +25,18 @@ if (-not (Test-Path ".env")) {
   }
   if ($key) { Write-Host "Đã lấy khoá Claude từ xưởng cũ" -ForegroundColor Green }
   else { $key = Read-Host "Dán khoá Claude (sk-ant-...) rồi Enter — bỏ trống = dựng theo luật, không AI" }
-  @("APP_URL=https://cutzy.truonggiang2511a.workers.dev", "RENDER_SECRET=$secret", "ANTHROPIC_API_KEY=$key", "SLOTS=1", "RUNNER_ID=laptop-giang") | Set-Content -Encoding UTF8 ".env"
+  @("APP_URL=https://cutzy.truonggiang2511a.workers.dev", "RENDER_SECRET=$secret", "ANTHROPIC_API_KEY=$key", "SLOTS=1", "RUNNER_ID=$Ten") + $(if ($DungChung) { @("XUONG_LOWMEM=1") } else { @() }) | Set-Content -Encoding UTF8 ".env"
   Set-Clipboard -Value $secret
   Write-Host ""
   Write-Host "ĐÃ CHÉP KHOÁ BÍ MẬT VÀO BỘ NHỚ TẠM (Ctrl+V để dán):" -ForegroundColor Yellow
   Write-Host "  $secret" -ForegroundColor Yellow
   Write-Host "Dán vào Cloudflare: Workers & Pages > cutzy > Settings > Variables and Secrets > Add > Type: Secret, Name: RENDER_SECRET > Deploy" -ForegroundColor Yellow
   Read-Host "Dán xong bấm Enter để mở máy dựng"
+}
+if ($DungChung) {
+  # máy dùng chung (VPS chạy MT5): máy dựng + ffmpeg + Chrome con đều ưu tiên thấp → MT5 luôn được CPU trước
+  (Get-Process -Id $PID).PriorityClass = "BelowNormal"
+  Write-Host "Chế độ dùng chung: ưu tiên thấp, 1 video một lúc" -ForegroundColor Yellow
 }
 Write-Host "== Máy dựng Cutzy đang chạy — ĐỪNG tắt cửa sổ này, cắm sạc, không cho máy ngủ ==" -ForegroundColor Green
 node runner.mjs
