@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Cutzy — Thả video thô, nhận video dựng xong</title>
+<meta name="description" content="Tải video lên hoặc dán link Google Drive, bấm Dựng: AI tự cắt lỗi nói, chèn chữ, chuyển cảnh, phụ đề tiếng Việt. Video dưới 3 phút.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><img src="/favicon.svg" alt="" width="26" height="26"><span>Cutzy</span></a>
+  <span id="srv" class="pill" title="Tình trạng máy dựng"><i></i><b>Đang kiểm tra…</b></span>
+</header>
+
+<main>
+  <section id="home">
+    <h1>Thả video thô.<br><em>Nhận video dựng xong.</em></h1>
+    <p class="sub">AI tự cắt chỗ nói lỗi, khoảng lặng, “ờ à”, chèn chữ nhấn, chuyển cảnh, phụ đề tiếng Việt. Video dưới 3 phút.</p>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="file" role="tab">Tải từ máy</button>
+        <button class="tab" data-tab="drive" role="tab">Google Drive</button>
+      </div>
+
+      <div id="tabFile">
+        <label id="drop" class="drop">
+          <input id="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v" hidden>
+          <div class="drop-empty">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <b>Chọn video</b>
+            <span>hoặc kéo thả vào đây · MP4, MOV · tối đa <span id="limMb">500</span> MB</span>
+          </div>
+          <div class="drop-file" hidden>
+            <video id="peek" muted playsinline preload="metadata"></video>
+            <div class="meta"><b id="fname"></b><span id="finfo"></span></div>
+            <button type="button" id="clear" class="x" aria-label="Bỏ video">✕</button>
+          </div>
+        </label>
+      </div>
+
+      <div id="tabDrive" hidden>
+        <input id="drive" class="inp" type="url" inputmode="url" placeholder="Dán link video trên Google Drive">
+        <p class="hint">Trên Drive: bấm ⋮ ở video → Chia sẻ → “Bất kỳ ai có đường liên kết” → Sao chép đường liên kết.</p>
+      </div>
+
+      <div class="opts">
+        <label class="opt"><span>Video về</span>
+          <select id="industry"><option value="">AI tự nhận ra</option></select>
+        </label>
+        <div class="opt"><span>Khổ video</span>
+          <div class="chips" id="formats">
+            <button type="button" data-f="9:16" class="on">Dọc 9:16</button>
+            <button type="button" data-f="16:9">Ngang 16:9</button>
+            <button type="button" data-f="1:1">Vuông</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="go" class="go" disabled>Dựng ngay</button>
+      <p id="err" class="err" hidden></p>
+    </div>
+
+    <ul class="feat">
+      <li><b>Cắt lỗi chuẩn</b><span>Giữ câu có số, giá; câu nói lại giữ lần sau cùng</span></li>
+      <li><b>Chữ &amp; chuyển cảnh</b><span>10 phong cách theo ngành, không đè mặt</span></li>
+      <li><b>Phụ đề tiếng Việt</b><span>Chạy theo từng chữ, đúng dấu</span></li>
+    </ul>
+  </section>
+
+  <section id="work" hidden>
+    <div class="card">
+      <div class="work-head"><b id="wname">Video</b><button id="back" class="link">← Video khác</button></div>
+      <ol class="steps" id="steps">
+        <li data-s="up"><i></i><span>Tải video lên</span><em></em></li>
+        <li data-s="queue"><i></i><span>Xếp hàng</span><em></em></li>
+        <li data-s="edit"><i></i><span>AI đang dựng</span><em></em></li>
+        <li data-s="done"><i></i><span>Xong</span><em></em></li>
+      </ol>
+      <div class="bar"><div id="barIn"></div></div>
+      <p id="wsay" class="say">Đang chuẩn bị…</p>
+      <p class="hint" id="wleave">Bạn có thể tắt trang, video vẫn dựng. Mở lại trang này là thấy.</p>
+
+      <div id="result" hidden>
+        <div class="player" id="pbox"><video id="out" controls playsinline preload="metadata"></video></div>
+        <p class="stats" id="stats"></p>
+        <div class="row">
+          <a id="dl" class="go" href="#" download>Tải video về</a>
+          <button id="again" class="ghost">Dựng video khác</button>
+        </div>
+      </div>
+      <div id="fail" hidden>
+        <p class="err" id="ferr"></p>
+        <button id="retry" class="ghost">Thử video khác</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="mine" hidden>
+    <h2>Video của bạn</h2>
+    <ul id="list" class="list"></ul>
+    <p class="hint">Video lưu 14 ngày rồi tự xoá — nhớ tải về.</p>
+  </section>
+</main>
+
+<footer class="foot">Cutzy · bản thử</footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

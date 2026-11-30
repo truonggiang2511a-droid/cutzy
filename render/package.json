@@ -1,0 +1,13 @@
+{
+  "name": "cutzy-render",
+  "private": true,
+  "type": "module",
+  "description": "Máy dựng Cutzy: lấy việc từ Worker, dựng bằng HyperFrames + FFmpeg",
+  "scripts": {
+    "start": "node runner.mjs"
+  },
+  "dependencies": {
+    "hyperframes": "0.9.10",
+    "onnxruntime-node": "^1.21.1"
+  }
+}

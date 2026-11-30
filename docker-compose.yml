@@ -1,0 +1,18 @@
+# Máy dựng Cutzy trên VPS: docker compose up -d --build
+# Thêm sức: docker compose up -d --scale render-worker=2 (mỗi container SLOTS việc), hoặc cài thêm VPS khác cùng .env.
+# Web + API chạy trên Cloudflare Worker (không nằm ở đây) → VPS không mở cổng nào, không cần tên miền / đường hầm.
+services:
+  render-worker:
+    build: ./render
+    env_file: ./render/.env
+    restart: always
+    mem_limit: ${MEM_LIMIT:-12g}
+    cpus: ${CPUS:-7}
+    shm_size: 1gb          # Chrome dựng khung hình cần /dev/shm lớn
+    volumes:
+      - work:/app/work     # file tạm + bộ nhớ phân tích (tự dọn)
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "3" }
+volumes:
+  work:

@@ -1,0 +1,125 @@
+@font-face{font-family:Anton;src:url(fonts/anton400.woff2)}
+@font-face{font-family:BVP;src:url(fonts/bevietnampro900.woff2);font-weight:900}
+@font-face{font-family:Mont;src:url(fonts/montserrat900.woff2);font-weight:900}
+@font-face{font-family:Sign;src:url(fonts/dancingscript700.woff2);font-weight:700}
+.clip{position:absolute;inset:0}
+video.clip{width:100%;height:100%;object-fit:cover;transform-origin:50% 38%}
+/* hook */
+.hook{position:absolute;top:13%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:22px}
+.band{transform-origin:0 50%;padding:18px 44px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-2deg);max-width:88%}
+.band span{display:inline-block;font:900 calc(88px * var(--ts,1))/1.08 var(--f-head,BVP);color:#14161a;letter-spacing:-1px;text-align:center}
+.hsub{font:900 46px/1.1 Mont;color:#fff;text-shadow:0 4px 0 #000,0 0 24px rgba(0,0,0,.6);text-align:center;max-width:90%}
+/* lockups */
+.lock{position:absolute;top:11%;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+.lead{font:900 54px/1.1 Mont;color:#fff;letter-spacing:6px;text-shadow:0 4px 0 rgba(0,0,0,.55);margin-bottom:6px}
+.big{font:400 calc(200px * var(--ts,1))/1.05 var(--f-big,Anton);letter-spacing:2px;text-align:center;max-width:94%}
+.gold{color:#ffd84a;text-shadow:0 6px 0 #b77900,0 12px 0 #6b4500,0 22px 34px rgba(0,0,0,.55)}
+.price{padding:46px 24px 0;color:transparent;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:3px rgba(255,255,255,.55);filter:drop-shadow(0 8px 0 #5d0008) drop-shadow(0 20px 26px rgba(0,0,0,.6))}
+.keyw{font:900 calc(112px * var(--ts,1))/1.08 var(--f-head,BVP);color:#fff;text-align:center;max-width:92%;-webkit-text-stroke:12px #111;paint-order:stroke fill;text-shadow:0 14px 0 rgba(0,0,0,.35)}
+.keyw em{font-style:normal;color:var(--acc,#D1FE17)}
+.chip{transform-origin:50% 50%;margin-top:18px;background:rgba(10,12,16,.72);border:2px solid rgba(255,255,255,.25);color:#fff;font:900 44px/1.1 Mont;padding:14px 30px;border-radius:999px}
+.sign{margin-top:-10px;font:700 92px/1.1 Sign;color:#fff;transform:rotate(-6deg);text-shadow:0 4px 12px rgba(0,0,0,.7)}
+/* hình đi kèm chữ: nằm trong khối chữ, phía trên dòng dẫn */
+.ico{margin-bottom:14px}
+.ico.badge{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 6px 0 rgba(255,255,255,.3)}
+.ico.badge svg{width:80px;height:80px}
+.ico.emo img{width:170px;height:170px;display:block;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+/* subtitles */
+.sub{position:absolute;top:67%;left:70px;right:160px;text-align:center;font:900 calc(76px * var(--ss,1))/1.12 var(--f-head,BVP);text-transform:uppercase}
+.sub b{display:inline-block;margin:0 .14em;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;font-weight:900}
+/* CTA */
+.cta{position:absolute;top:47%;left:70px;right:160px;text-align:center;border-radius:24px;padding:34px 20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.cta span{font:900 62px/1.1 BVP;color:#14161a}
+/* progress bar */
+.prog{position:absolute;top:0;left:0;height:12px;width:100%;transform-origin:0 50%}
+
+/* lớp: video (1) < chữ (3) < người tách nền (4) < phụ đề, nút kết, thanh tiến độ (6) */
+[data-tpl=hook-band],[data-tpl=key-pop],[data-tpl=spec-gold],[data-tpl=price-red]{z-index:3}
+video.cut{z-index:4;object-fit:cover;transform-origin:50% 38%}
+[data-tpl=karaoke],[data-tpl=cta],#prog{z-index:6}
+/* chữ hook cực to (đặt ngang đầu người nói → đi với “chữ sau người” rất ấn tượng) */
+.hook.big{top:11%}
+.hook.big .band{padding:10px 30px;background:transparent!important;box-shadow:none}
+.hook.big .band span{font:900 190px/0.98 BVP;color:#ffd84a;-webkit-text-stroke:6px #2a1600;paint-order:stroke fill;text-shadow:0 10px 0 #b77900,0 20px 0 #5a3500,0 34px 40px rgba(0,0,0,.55);letter-spacing:-3px}
+.hook.big .hsub{font-size:58px}
+.ico.emo.big img{width:520px;height:520px}
+.hook.big .hsub{order:-1;margin-bottom:6px}
+.hook.big .band span{font-size:176px}
+.sub.low{top:75%}
+
+/* VÙNG AN TOÀN TikTok/Reels (1080×1920): trên ~9 % là thanh tab, dưới ~21 % là chú thích + nhạc, phải ~150 px là nút tim/bình luận
+   → chữ lớn bắt đầu từ 11 %, phụ đề 67 % chừa lề phải 160 px.
+   KHÔNG ĐÈ CHỮ (4/11): vùng trên 11–42 % chữ điểm nhấn · giữa 45–60 % nhãn / nút kết (không cùng lúc) · dưới 67–76 % phụ đề.
+   Kiểm bằng test/overlap.cjs (đo khung chữ thật mỗi 0,25 s). */
+
+/* NHÃN — làm lại từ kho lower-third HyperFrames (Apache 2.0): lt-color-block · lt-kicker-name · lt-stack-bars · lt-soft-pill · lt-mask-reveal */
+[data-tpl=label]{z-index:3}
+.lt{position:absolute;left:64px;top:49%;max-width:calc(100% - 240px);display:inline-flex;flex-direction:column;align-items:flex-start}
+.lt .ln{font:400 86px/0.98 Anton;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.lt .ls{font:900 34px/1.15 Mont;letter-spacing:1px}
+.lt-block{background:var(--acc);padding:18px 34px 22px 30px;box-shadow:0 16px 44px rgba(0,0,0,.35);gap:6px}
+.lt-block .ln{color:#14161a;font-size:var(--lfs,86px)}.lt-block .ls{color:rgba(20,22,26,.8)}
+.lt-kicker .lk{background:var(--acc);color:#14161a;font:900 40px/1 Mont;padding:10px 18px;border-radius:10px;margin-bottom:12px}
+.lt-kicker .ln{font-size:var(--lfs,118px);color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.5)}
+.lt-kicker .lr{height:9px;width:100%;margin-top:10px;background:var(--acc);transform-origin:0 50%;border-radius:5px}
+.lt-bars .ln{background:#14161a;color:#fff;padding:22px 28px 10px;font-size:var(--lfs,86px)}
+.lt-bars .ls{background:var(--acc);color:#14161a;padding:10px 28px;margin-left:44px}
+.lt-pill{flex-direction:row;align-items:center;gap:18px;background:#fff;border-radius:999px;padding:16px 36px 16px 26px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.lt-pill .dot{width:26px;height:26px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(0,0,0,.08)}
+.lt-pill .ln{font:900 var(--lfs,50px)/1.1 Mont;color:#14161a;letter-spacing:0}
+.lt-mask{position:relative}.lt-mask .ln{padding-top:26px;margin-top:-26px;font-size:var(--lfs,120px);color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.45)}
+.lt-mask .ls{color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.7);margin-top:4px}
+.lt-mask .sweep{position:absolute;inset:0 -12px;background:var(--acc);z-index:2}
+
+/* HIỆU ỨNG CHUYỂN — lớp phủ (organic-light-leak-overlay, transitions-light) */
+[data-tpl=leak],[data-tpl=flash],[data-tpl=burn]{z-index:5;pointer-events:none}
+.leak{position:absolute;inset:-16%;opacity:0;overflow:hidden;mix-blend-mode:screen}
+.leak i{position:absolute;inset:-20%}
+.leak .la{background:radial-gradient(ellipse 52% 110% at 10% 58%,rgb(255 241 197/92%),transparent 45%),radial-gradient(ellipse 72% 120% at 24% 54%,rgb(255 126 57/78%),transparent 66%);filter:blur(28px)}
+.leak .lb{background:radial-gradient(ellipse 58% 105% at 78% 34%,rgb(255 79 61/72%),rgb(255 44 92/28%) 48%,transparent 76%);filter:blur(40px)}
+.leak .lg{background:linear-gradient(104deg,transparent 24%,rgb(255 144 62/30%) 40%,rgb(255 247 205/72%) 51%,rgb(255 124 48/22%) 62%,transparent 78%);filter:blur(20px)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0}
+.burn{position:absolute;inset:0;overflow:hidden;mix-blend-mode:screen}
+.burn i{position:absolute;top:-10%;bottom:-10%;width:70%;opacity:0;filter:blur(30px);background:radial-gradient(ellipse at 50% 50%,rgb(255 200 120/90%),rgb(255 90 30/60%) 45%,transparent 72%)}
+.burn i:nth-child(2){width:45%;background:radial-gradient(ellipse at 50% 50%,rgb(255 245 210/85%),transparent 70%)}
+.burn i:nth-child(3){width:90%;background:radial-gradient(ellipse at 50% 50%,rgb(255 60 80/50%),transparent 70%)}
+
+/* NÚT THEO DÕI (tiktok-follow / instagram-follow, không logo hãng) */
+[data-tpl=cta-follow]{z-index:6}
+.fol{position:absolute;top:45%;left:70px;right:160px;display:flex;align-items:center;gap:24px;background:rgba(16,18,22,.88);border:2px solid rgba(255,255,255,.12);border-radius:30px;padding:24px 26px;box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.fol .av{flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font:400 70px/1 Anton;color:#fff;border:4px solid #fff}
+.fol .fi{flex:1;min-width:0}.fol .fn{font:900 46px/1.1 BVP;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fol .fs{font:900 28px/1.2 Mont;color:#c9ced6;margin-top:6px}
+.fol .fb{flex:none;border-radius:18px;padding:22px 30px;font:900 40px/1 BVP;color:#14161a}
+.fol .f2{display:none}
+
+/* KIỂU PHỤ ĐỀ theo phong cách: stroke (viền đen dày — mạng xã hội) · box (ô tối từng chữ — giáo dục/phỏng vấn) · clean (bóng mềm — doanh nghiệp/làm đẹp/cinematic) */
+.sub.look-box b{-webkit-text-stroke:0;background:rgba(10,12,16,.72);padding:4px 12px;border-radius:10px;margin:0 .06em}
+.sub.look-clean{text-transform:none}
+.sub.look-clean b{-webkit-text-stroke:0;font-weight:800;text-shadow:0 3px 12px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+/* DANH SÁCH ✓ · SỐ CHẠY · TRÍCH DẪN */
+.lst{display:flex;flex-direction:column;align-items:flex-start;max-width:84%;gap:8px}
+.li{display:flex;gap:18px;align-items:center;font:900 calc(62px * var(--ts,1))/1.15 var(--f-head,BVP);color:#fff;-webkit-text-stroke:8px #111;paint-order:stroke fill;text-transform:uppercase}
+.li i{font-style:normal;color:var(--acc,#D1FE17);min-width:56px;text-align:center}
+.qtb{padding:0 60px}
+.qm{font:400 240px/0.62 Anton;color:var(--acc,#D1FE17);text-shadow:0 8px 24px rgba(0,0,0,.5)}
+.qt{font:800 calc(64px * var(--ts,1))/1.22 var(--f-head,BVP);color:#fff;text-align:center;max-width:860px;text-shadow:0 4px 18px rgba(0,0,0,.75)}
+.qw{font:900 36px/1.2 Mont;color:var(--acc,#D1FE17);margin-top:16px;letter-spacing:1px}
+[data-tpl=list],[data-tpl=stat],[data-tpl=quote]{z-index:3}
+
+/* KIỂU CHỮ ĐIỂM NHẤN RIÊNG TỪNG PHONG CÁCH (Master Rules: “không lặp 1 mẫu cho mọi khách”, “mỗi video 1 phong cách thống nhất”) */
+.st-sales .keyw em,.st-sport .keyw em{background:var(--acc);color:#14161a;-webkit-text-stroke:0;padding:0 .16em;border-radius:.12em;display:inline-block;transform:rotate(-2deg);box-shadow:0 .1em 0 rgba(0,0,0,.35)}
+.st-corporate .keyw{-webkit-text-stroke:0;letter-spacing:-1px;text-shadow:0 6px 26px rgba(0,0,0,.65)}
+.st-corporate .keyw em{color:#fff;box-shadow:inset 0 -.2em 0 var(--acc)}
+.st-corporate .band{border-radius:4px;transform:none}
+.st-edu .keyw,.st-interview .keyw{-webkit-text-stroke:0;background:rgba(10,12,16,.8);padding:.12em .42em;border-radius:.22em}
+.st-interview .keyw{border-left:.14em solid var(--acc);border-radius:.08em}
+.st-cinematic .keyw{-webkit-text-stroke:0;font-weight:800;letter-spacing:.16em;text-shadow:0 4px 22px rgba(0,0,0,.75)}
+.st-cinematic .keyw em,.st-beauty .keyw em,.st-food .keyw em{font-family:Sign;text-transform:none;letter-spacing:0;font-size:1.3em;font-weight:700}
+.st-beauty .keyw{-webkit-text-stroke:0;letter-spacing:.08em;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.st-food .keyw em{-webkit-text-stroke:6px #2a1600}
+.st-vlog .keyw{background:#fff;color:#14161a;-webkit-text-stroke:0;padding:.08em .34em;border-radius:.22em;transform:rotate(-3deg);box-shadow:0 .12em 0 rgba(0,0,0,.35)}
+.st-vlog .keyw em{color:#ff3d9a}
+.st-cinematic .band,.st-beauty .band{background:transparent!important;box-shadow:none;transform:none}
+.st-cinematic .band span,.st-beauty .band span{color:#fff;letter-spacing:.18em;font-weight:800;font-size:calc(66px * var(--ts,1));text-shadow:0 4px 22px rgba(0,0,0,.8)}
+.st-vlog .band{transform:rotate(-4deg)}

@@ -1,0 +1,20 @@
+// Worker chính của Cutzy. Workers Builds: build "npm ci", deploy "npx wrangler deploy" (nhánh main).
+// Khoá bí mật đặt trên dashboard (Settings → Variables and Secrets): RENDER_SECRET (trùng với .env của máy dựng).
+{
+  "name": "cutzy",
+  "main": "../src/index.js",
+  "compatibility_date": "2026-11-16",
+  "keep_vars": true,
+  "assets": { "directory": "../public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "cutzy-db", "database_id": "DIEN_SAU_KHI_TAO", "migrations_dir": "../migrations" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "cutzy-media" }],
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "vars": {
+    "MAX_MB": "500",
+    "MAX_SEC": "180",
+    "FREE_PER_DAY": "5",
+    "KEEP_SRC_DAYS": "3",
+    "KEEP_OUT_DAYS": "14"
+  },
+  "observability": { "enabled": true }
+}

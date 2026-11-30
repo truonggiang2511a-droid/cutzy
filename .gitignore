@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars
+render/.env
+render/work/
+render/engine/cache/
+test/out/
+test/*.mp4
+test/*.png
+test/*.jpg
+test/last-id.txt
+test/.dev.vars
+test/.wrangler/
