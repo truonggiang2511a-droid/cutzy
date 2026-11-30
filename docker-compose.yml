@@ -8,6 +8,7 @@ services:
     restart: always
     mem_limit: ${MEM_LIMIT:-12g}
     cpus: ${CPUS:-7}
+    cpu_shares: ${CPU_SHARES:-1024}   # dùng chung VPS với MT5: 256 → MT5 luôn được CPU trước
     shm_size: 1gb          # Chrome dựng khung hình cần /dev/shm lớn
     volumes:
       - work:/app/work     # file tạm + bộ nhớ phân tích (tự dọn)

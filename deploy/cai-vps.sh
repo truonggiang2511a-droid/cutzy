@@ -5,6 +5,7 @@
 set -euo pipefail
 DIR=/opt/cutzy
 REPO=${REPO:-https://github.com/truonggiang2511a-droid/cutzy.git}
+BRANCH=${BRANCH:-main}
 say() { printf '\n\033[1;32m== %s\033[0m\n' "$*"; }
 [ "$(id -u)" = 0 ] || { echo "Cần chạy bằng root"; exit 1; }
 if pgrep -fi 'terminal64|metatrader|wine' >/dev/null 2>&1; then
@@ -18,7 +19,7 @@ if ! command -v docker >/dev/null; then curl -fsSL https://get.docker.com | sh; 
 systemctl enable --now docker >/dev/null
 
 say "2/4 Lấy mã nguồn"
-if [ -d "$DIR/.git" ]; then git -C "$DIR" pull --ff-only; else git clone --depth 1 "$REPO" "$DIR"; fi
+if [ -d "$DIR/.git" ]; then git -C "$DIR" fetch --depth 1 origin "$BRANCH" && git -C "$DIR" checkout -q -B "$BRANCH" FETCH_HEAD; else git clone --depth 1 -b "$BRANCH" "$REPO" "$DIR"; fi
 cd "$DIR"
 
 say "3/4 Cấu hình"
@@ -37,8 +38,15 @@ N=$(nproc); S=$(( N / 4 )); [ $S -lt 1 ] && S=1; [ $S -gt 3 ] && S=3
 sed -i "s#^SLOTS=.*#SLOTS=$S#" render/.env
 MEM=$(awk '/MemTotal/ {printf "%d", $2/1024/1024*0.8}' /proc/meminfo)
 CPU=$(( N > 1 ? N - 1 : 1 ))
-[ -n "${CHO_PHEP_DUNG_CHUNG:-}" ] && CPU=$(( N / 2 > 0 ? N / 2 : 1 )) && sed -i "s#^SLOTS=.*#SLOTS=1#" render/.env
-printf 'MEM_LIMIT=%sg\nCPUS=%s\n' "${MEM:-4}" "$CPU" > .env
+SHARES=1024
+if [ -n "${CHO_PHEP_DUNG_CHUNG:-}" ]; then
+  # dùng chung với MT5: 1 video một lúc, ≤ ½ CPU, ≤ 40 % RAM, trọng số CPU thấp (MT5 luôn được trước)
+  CPU=$(( N / 2 > 0 ? N / 2 : 1 )); SHARES=256
+  MEM=$(awk '/MemTotal/ {m=$2/1024/1024*0.4; printf "%d", (m<2?2:m)}' /proc/meminfo)
+  sed -i "s#^SLOTS=.*#SLOTS=1#" render/.env
+  grep -q '^XUONG_LOWMEM=' render/.env || echo 'XUONG_LOWMEM=1' >> render/.env
+fi
+printf 'MEM_LIMIT=%sg\nCPUS=%s\nCPU_SHARES=%s\n' "${MEM:-4}" "$CPU" "$SHARES" > .env
 
 say "4/4 Dựng và chạy máy dựng (lần đầu ~5 phút)"
 docker compose up -d --build
