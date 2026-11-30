@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { STYLES } from './styles.mjs';
+import { CAPTIONS, captionComposition } from './hfkit.mjs';
 
 export const SIZES = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080], '16:9': [1920, 1080] };
 
@@ -38,6 +39,30 @@ export const TEXT_TPLS = ['hook-band', 'key-pop', 'spec-gold', 'price-red', 'lis
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const r3 = n => Math.round(n * 1000) / 1000;
+
+// PHỤ ĐỀ TỪ KHO HYPERFRAMES (1/12 Giang: "hiệu ứng text, đồ hoạ lấy từ HyperFrames hết"): mỗi phong cách 1 kiểu phụ đề của registry.
+// T.captionStyle (chat / khách chọn) > theo phong cách. XUONG_HF_CAPTIONS=0 hoặc T.captionStyle='karaoke' = phụ đề karaoke cũ.
+export const CAP_BY_STYLE = { bds: 'highlight', sales: 'kinetic-slam', corporate: 'pill-karaoke', edu: 'pill-karaoke', food: 'particle-burst',
+  beauty: 'weight-shift', cinematic: 'weight-shift', interview: 'neon-accent', sport: 'kinetic-slam', vlog: 'neon-accent' };
+export function capInfo(T) {
+  if (process.env.XUONG_HF_CAPTIONS === '0' || T.subs?.hide) return null;
+  const key = T.captionStyle === 'karaoke' ? null : CAPTIONS[T.captionStyle] && !CAPTIONS[T.captionStyle].off ? T.captionStyle : CAP_BY_STYLE[T.style] || 'highlight';
+  if (!key) return null;
+  const subs = T.clips.filter(c => c.tpl === 'karaoke' && c.props?.words?.length).sort((a, b) => a.start - b.start);
+  const words = [], groups = [];
+  for (const c of subs) { const a = words.length;
+    c.props.words.forEach((w, k) => { const nx = c.props.words[k + 1];
+      words.push({ w: w.w, s: Math.max(c.start, +w.s || c.start), e: nx ? +nx.s : c.start + c.dur, hl: !!w.hl }); });
+    // khổ dọc hẹp: tối đa 4 chữ / nhóm
+    for (let i = a; i < words.length; i += 4) groups.push([i, Math.min(words.length - 1, i + 3)]); }
+  if (!words.length) return null;
+  const [W, H] = SIZES[T.format] || SIZES['9:16'];
+  const SY = STYLES[T.style] || null;
+  const color = T.subs?.color || SY?.acc || (GENRES[T.genre] || GENRES.chung).acc;
+  const html = captionComposition(key, { W, H, words, groups, duration: T.duration, color });
+  const id = (html.match(/data-composition-id="([^"]+)"/) || [])[1] || 'caption-' + key;
+  return { key, id, file: 'compositions/cap.html', html, W, H };
+}
 
 export function build(T) {
   const [W, H] = SIZES[T.format] || SIZES['9:16'];
@@ -212,7 +237,8 @@ export function build(T) {
       `tl.fromTo("#${c.id} .chip",{scaleX:0},{scaleX:1,duration:0.3,ease:"power2.out"},${r3(s + 0.4)});`,
       `tl.to("#${c.id} .lock",{opacity:0,scale:0.9,duration:0.22},${r3(s + c.dur - 0.22)});`].filter(Boolean);
   }
-  const clips = T.clips.filter(c => K[c.tpl] || K[c.type]);
+  const CAP = capInfo(T);
+  const clips = T.clips.filter(c => (K[c.tpl] || K[c.type]) && !(CAP && c.tpl === 'karaoke'));
   const kit = c => K[c.tpl] || K[c.type];
   const body = clips.map(c => kit(c).html(c)).join('\n      ');
   const anim = clips.flatMap(c => kit(c).anim(c)).filter(Boolean).join('\n      ');
@@ -237,6 +263,7 @@ ${TS.color ? `.keyw,.band span{color:${esc(TS.color)}!important}` : ''}
   <body>
     <div id="root" class="st-${esc(T.style || 'bds')}" data-composition-id="main" data-start="0" data-duration="${r3(T.duration)}" data-width="${W}" data-height="${H}" data-fps="${T.fps || 30}">
       ${body}
+      ${CAP ? `<div id="cap-host" data-composition-id="${CAP.id}" data-composition-src="${CAP.file}" data-start="0" data-duration="${r3(T.duration)}" data-track-index="8" data-width="${CAP.W}" data-height="${CAP.H}"></div>` : ''}
       <div id="prog" class="clip" data-start="0" data-duration="${r3(T.duration)}" data-track-index="9"><div class="prog" style="background:${G.acc}"></div></div>
     </div>
     <script>

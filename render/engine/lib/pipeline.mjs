@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { run } from './run.mjs';
-import { build, GENRES, ICON_KEYS, SIZES, DEFAULT_GRADE } from './gen.mjs';
+import { build, capInfo, GENRES, ICON_KEYS, SIZES, DEFAULT_GRADE } from './gen.mjs';
 import { askAI, aiMode } from './ai.mjs';
 import { slot } from './queue.mjs';
 import { proHeaders } from './pro.mjs';
@@ -887,6 +887,8 @@ export function writeComposition(job) {
   for (const f of fs.readdirSync(path.join(KIT, 'fonts'))) fs.copyFileSync(path.join(KIT, 'fonts', f), path.join(job.dir, 'kit', 'fonts', f));
   fs.mkdirSync(path.join(job.dir, 'kit', 'emoji'), { recursive: true });
   for (const f of fs.readdirSync(path.join(KIT, 'emoji'))) if (f.endsWith('.svg')) fs.copyFileSync(path.join(KIT, 'emoji', f), path.join(job.dir, 'kit', 'emoji', f));
+  // phụ đề kiểu HyperFrames (composition con cap.html) — xem gen.mjs capInfo
+  try { const cap = capInfo(T); if (cap) { fs.mkdirSync(path.join(job.dir, 'compositions'), { recursive: true }); fs.writeFileSync(path.join(job.dir, cap.file), cap.html); } } catch (e) { console.error('Phụ đề HyperFrames lỗi, dùng karaoke cũ:', e.message); T.captionStyle = 'karaoke'; }
   fs.writeFileSync(path.join(job.dir, 'index.html'), build(T));
 }
 
