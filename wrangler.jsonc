@@ -7,7 +7,7 @@
   "keep_vars": true,
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "ai": { "binding": "AI" },
-  "d1_databases": [{ "binding": "DB", "database_name": "cutzy-db", "database_id": "DIEN_SAU_KHI_TAO", "migrations_dir": "migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "cutzy-db", "database_id": "30a69994-e03f-4440-b431-6be30df33fac", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "cutzy-media" }],
   "triggers": { "crons": ["*/30 * * * *"] },
   "vars": {

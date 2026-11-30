@@ -25,7 +25,7 @@ Thêm sức = chạy thêm container (`--scale`) hoặc thêm VPS cùng `.env` �
 | Phần | File | Ghi chú |
 |---|---|---|
 | Worker | `src/index.js` | Không thư viện ngoài. Route bên dưới |
-| Cấu hình | `wrangler.jsonc` | D1 `DB` (cutzy-db), R2 `MEDIA` (cutzy-media), `AI`, cron 30 phút dọn kho, biến MAX_MB 500 · MAX_SEC 180 · FREE_PER_DAY 5 · KEEP_SRC_DAYS 3 · KEEP_OUT_DAYS 14 · `VIP_UIDS` (ưu tiên) · `KEEP_SOURCE=on` (giữ file gốc sau khi dựng). Secret: `RENDER_SECRET` |
+| Cấu hình | `wrangler.jsonc` | D1 `DB` (cutzy-db `30a69994-e03f-4440-b431-6be30df33fac`, APAC, tạo 30/11 qua kết nối Cloudflare, bảng đã tạo + ghi 0001 vào d1_migrations), R2 `MEDIA` (cutzy-media, ENAM, tạo 30/11), `AI`, cron 30 phút dọn kho, biến MAX_MB 500 · MAX_SEC 180 · FREE_PER_DAY 5 · KEEP_SRC_DAYS 3 · KEEP_OUT_DAYS 14 · `VIP_UIDS` (ưu tiên) · `KEEP_SOURCE=on` (giữ file gốc sau khi dựng). Secret: `RENDER_SECRET` |
 | Bảng | `migrations/0001_jobs.sql` | jobs (uploading → queued → running → done/error), runners |
 | Giao diện | `public/index.html`, `app.css`, `app.js`, `fonts/` (Geist + Be Vietnam Pro, OFL) | JS thuần. Mã thiết bị `cz.uid` trong localStorage (bản thử chưa đăng nhập). Kiểm thời lượng bằng `<video>` trước khi gửi |
 | Máy dựng | `render/runner.mjs` | Vòng lặp SLOTS việc; tiến độ dễ hiểu cho khách; lỗi "final" (sai file, quá dài, Drive chưa chia sẻ) không thử lại |
@@ -67,5 +67,6 @@ Engine đọc thêm: XUONG_CRF (20), XUONG_MAXRATE (10M), XUONG_VOICE=0 (tắt l
 7. Nối sang Social AI (Crewzy) để đăng thẳng.
 
 ## 4. Nhật ký
+- 30/11/2026 23:29: repo GitHub truonggiang2511a-droid/cutzy (Giang tạo rỗng, Claude đẩy code; kết nối GitHub của Claude không tạo được repo — 403). Tài khoản Cloudflare = tài khoản có crewzy / dung-video-ai / vi-tri-studio.
 - 30/11/2026: tạo repo. Giang: "cho khách dựng video ngắn dưới 3 phút làm một app riêng giống kiểu micro SaaS, khách chỉ cần tải video lên hoặc từ thư mục
   Drive xong bấm dựng tự động dựng nhanh có liền… cắt lỗi phải chuẩn và ghép hiệu ứng text chuyển cảnh hợp lý". Tên tạm Cutzy (Claude đặt, đổi được).
