@@ -9,6 +9,13 @@ import { Readable } from 'node:stream';
 import { pipeline as pipe } from 'node:stream/promises';
 import { spawn } from 'node:child_process';
 
+// đọc render/.env (laptop Windows / chạy không Docker); biến đã có sẵn thì giữ
+try {
+  for (const l of fs.readFileSync(path.join(import.meta.dirname, '.env'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (m && m[2] && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+} catch {}
 const APP = (process.env.APP_URL || '').replace(/\/$/, '');
 const SECRET = process.env.RENDER_SECRET || '';
 const SLOTS = Math.max(1, +process.env.SLOTS || 2);
